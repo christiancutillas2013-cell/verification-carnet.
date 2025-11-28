@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Verificación de Carnets</title>
+<style>
+  body { font-family: Arial, sans-serif; padding: 20px; background:#f5f5f5; }
+  .card { background:white; padding:20px; border-radius:10px; max-width:400px; margin:auto; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+  input { width:100%; padding:10px; margin:10px 0; border-radius:5px; border:1px solid #ccc; }
+  button { padding:10px; width:100%; border:none; background:#007bff; color:white; border-radius:5px; font-size:16px; cursor:pointer; }
+  #resultado { margin-top:20px; font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Verificador de Carnets</h2>
+  <p>Introduce el código del carnet:</p>
+  <input type="text" id="codigo" placeholder="Ej: carnet123">
+  <button onclick="verificar()">Verificar</button>
+  <div id="resultado"></div>
+</div>
+
+<script>
+// Aquí registras tus carnets
+// codigo: { dueño, caducidad (AAAA-MM-DD) }
+const registros = {
+  "carnet123": { dueño: "Pedro", caducidad: "2026-05-10" },
+  "carnet456": { dueño: "María", caducidad: "2025-12-31" }
+};
+
+function verificar() {
+  const codigo = document.getElementById("codigo").value.trim();
+  const res = document.getElementById("resultado");
+  const hoy = new Date();
+
+  if (!registros[codigo]) {
+    res.textContent = "❌ Carnet NO REGISTRADO";
+    res.style.color = "red";
+    return;
+  }
+
+  const { dueño, caducidad } = registros[codigo];
+  const fechaCad = new Date(caducidad);
+
+  if (hoy > fechaCad) {
+    res.textContent = `⚠️ Carnet CADUCADO (Dueño: ${dueño})`;
+    res.style.color = "orange";
+  } else {
+    res.textContent = `✅ Carnet válido. Dueño: ${dueño}`;
+    res.style.color = "green";
+  }
+}
+</script>
+
+</body>
+</html>
